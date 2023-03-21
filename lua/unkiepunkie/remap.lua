@@ -33,6 +33,7 @@ vim.keymap.set("n", "<C-p>", "<cmd>bprev<CR>zz")
 -- replace a word: opens :%s/<word>/<word>/gI for the word under the cursor
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
-vim.keymap.set("n", "<F3>", "<cmd>set invlist<CR>")
+vim.keymap.set("n", "<F51>", "<cmd>set invlist<CR>") -- F51=A-F3
+vim.keymap.set("n", "<F3>", "<cmd>IndentBlanklineToggle<CR>")
 
 --vim.keymap.set("n", "<F11>", "<cmd>set invpaste<CR>")
