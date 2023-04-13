@@ -1,8 +1,8 @@
 vim.opt.termguicolors = true
 
 require("bufferline").setup {
-    options = {
-        separator_style = { "", "" },
-        themable = true,
-    },
+	options = {
+		separator_style = { "", "" },
+		themable = true,
+	},
 }
