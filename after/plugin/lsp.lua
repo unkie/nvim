@@ -4,6 +4,12 @@ lsp.preset("recommended")
 
 lsp.ensure_installed({
 	'clangd',
+	'lemminx',
+	'pyright',
+	'bashls',
+	'lua_ls',
+	'cssls',
+	'html',
 })
 
 -- Fix Undefined global 'vim'
