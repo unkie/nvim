@@ -39,6 +39,18 @@ lsp.configure('lua_ls', {
 })
 
 
+lsp.configure('pylsp', {
+	settings = {
+		pylsp = {
+			plugins = {
+				pycodestyle = { enabled = false },
+				flake8 = { enabled = false },
+				yapf = { enabled = true },
+			}
+		}
+	}
+})
+
 local cmp = require('cmp')
 local cmp_select = { behavior = cmp.SelectBehavior.Select }
 local cmp_mappings = lsp.defaults.cmp_mappings({
