@@ -9,9 +9,24 @@ lsp.ensure_installed({
 -- Fix Undefined global 'vim'
 lsp.configure('lua_ls', {
 	settings = {
+		-- See https://github.com/LuaLS/lua-language-server/wiki/Settings
 		Lua = {
 			diagnostics = {
 				globals = { 'vim' }
+			},
+			completion = {
+				displayContext = 3,
+				keywordSnippet = "Both",
+			},
+			format = {
+				-- See https://github.com/CppCXY/EmmyLuaCodeStyle/blob/master/docs/format_config_EN.md
+				defaultConfig = {
+					continuation_indent = "8",
+					space_around_table_field_list = "true",
+					align_function_params = "false",
+					align_continuous_rect_table_field = "false",
+					align_array_table = "false",
+				}
 			}
 		}
 	}
