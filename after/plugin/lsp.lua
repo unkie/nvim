@@ -38,6 +38,15 @@ lsp.configure('lua_ls', {
 	}
 })
 
+lsp.configure('pyright', {
+	settings = {
+		-- See https://github.com/microsoft/pyright/blob/main/docs/configuration.md#type-check-diagnostics-settings
+		python = {
+			analysis = {
+			}
+		}
+	}
+})
 
 lsp.configure('pylsp', {
 	settings = {
