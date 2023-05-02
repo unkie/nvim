@@ -27,6 +27,7 @@ return require('packer').startup(function(use)
 
 	use('jamessan/vim-gnupg')
 	use('nvim-treesitter/nvim-treesitter', { run = ':TSUpdate' })
+	use('nvim-treesitter/nvim-treesitter-context')
 	use('nvim-treesitter/playground')
 	use('theprimeagen/harpoon')
 	use('thePrimeagen/git-worktree.nvim')
