@@ -21,7 +21,7 @@ return require('packer').startup(function(use)
 
 	use({
 		'akinsho/bufferline.nvim',
-		tag = "v3.*",
+		tag = "v4.*",
 		requires = { 'nvim-tree/nvim-web-devicons' }
 	})
 
