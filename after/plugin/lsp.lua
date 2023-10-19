@@ -2,15 +2,8 @@ local lsp = require("lsp-zero")
 
 lsp.preset("recommended")
 
-lsp.ensure_installed({
-	'clangd',
-	'lemminx',
-	'pyright',
-	'bashls',
-	'lua_ls',
-	'cssls',
-	'html',
 })
+
 
 -- Fix Undefined global 'vim'
 lsp.configure('lua_ls', {
@@ -67,17 +60,17 @@ local cmp_mappings = lsp.defaults.cmp_mappings({
 	['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
 	['<C-y>'] = cmp.mapping.confirm({ select = true }),
 	["<C-Space>"] = cmp.mapping.complete(),
+	['<Tab>'] = nil,
+	['<S-Tab>'] = nil,
 })
 
-cmp_mappings['<Tab>'] = nil
-cmp_mappings['<S-Tab>'] = nil
 
 lsp.set_preferences({
 })
 
-lsp.setup_nvim_cmp({
-	mapping = cmp_mappings
-})
+cmp.setup {
+	mapping = cmp.mapping.preset.insert(cmp_mappings)
+}
 
 lsp.set_preferences({
 	suggest_lsp_servers = true,
