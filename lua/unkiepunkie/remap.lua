@@ -1,3 +1,7 @@
+
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
@@ -34,6 +38,8 @@ vim.keymap.set("n", "<C-p>", "<cmd>bprev<CR>zz")
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 vim.keymap.set("n", "<F51>", "<cmd>set invlist<CR>") -- F51=A-F3
+
+-- Show/hide indentation guides
 vim.keymap.set("n", "<F3>", "<cmd>IBLToggle<CR>")
 
 --vim.keymap.set("n", "<F11>", "<cmd>set invpaste<CR>")

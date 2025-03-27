@@ -57,4 +57,12 @@ return require('packer').startup(function(use)
 			{ 'rafamadriz/friendly-snippets' }, -- Optional
 		}
 	})
+
+	use ({
+		'rrethy/vim-hexokinase',
+		run = 'make hexokinase',
+		setup = function()
+			vim.g.Hexokinase_highlighters = { 'virtual' }
+		end,
+	})
 end)
