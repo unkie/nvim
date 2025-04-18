@@ -1,28 +1,12 @@
+-- █▀▄▀█ █ █▀ █▀▀  █▀█ █░░ █░█ █▀▀ █ █▄░█ █▀ --
+-- █░▀░█ █ ▄█ █▄▄  █▀▀ █▄▄ █▄█ █▄█ █ █░▀█ ▄█ --
+
+-- Plugins loaded by lazy.nvim have their own config
+-- files in the plugins folder.
+
+-- Plugins that don't deserve their own config file.
 return {
-
-	'jamessan/vim-gnupg',
+  'tpope/vim-sleuth', -- Detect tabstop and shiftwidth automatically
+	'jamessan/vim-gnupg', --
 	'thePrimeagen/git-worktree.nvim',
-
-	{
-		'VonHeikemen/lsp-zero.nvim',
-		branch = 'v3.x',
-		dependencies = {
-			-- LSP Support
-			{ 'neovim/nvim-lspconfig' },    -- Required
-			{ 'williamboman/mason.nvim' },  -- Optional
-			{ 'williamboman/mason-lspconfig.nvim' }, -- Optional
-
-			-- Autocompletion
-			{ 'hrsh7th/nvim-cmp' }, -- Required
-			{ 'hrsh7th/cmp-nvim-lsp' }, -- Required
-			{ 'hrsh7th/cmp-buffer' }, -- Optional
-			{ 'hrsh7th/cmp-path' }, -- Optional
-			{ 'saadparwaiz1/cmp_luasnip' }, -- Optional
-			{ 'hrsh7th/cmp-nvim-lua' }, -- Optional
-
-			-- Snippets
-			{ 'L3MON4D3/LuaSnip' },    -- Required
-			{ 'rafamadriz/friendly-snippets' }, -- Optional
-		}
-	}
 }

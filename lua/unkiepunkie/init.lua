@@ -1,4 +1,11 @@
+-- █ █▄░█ █ ▀█▀ --
+-- █ █░▀█ █ ░█░ --
+
+
+-- The plugins are loaded last, so put any plugin dependent
+-- settings and keymappings in the plugin's config.
 require("unkiepunkie.set")
-require("unkiepunkie.remap")
+require("unkiepunkie.keymap")
+require("unkiepunkie.lsp")
 require("unkiepunkie.lazy")
-require("unkiepunkie.completions")
+

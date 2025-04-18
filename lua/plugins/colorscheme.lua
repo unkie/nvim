@@ -1,11 +1,17 @@
+-- █▀▀ █▀█ █░░ █▀█ █▀█ █▀ --
+-- █▄▄ █▄█ █▄▄ █▄█ █▀▄ ▄█ --
+
 return {
 	{
+		-- The colorscheme i like
 		'rose-pine/neovim',
 		name = 'rose-pine',
 		config = function()
 			vim.cmd('colorscheme rose-pine')
 		end
-	},	{
+	},
+	{
+		-- Show the colors of some
 		"NvChad/nvim-colorizer.lua",
 		opts = {
 			user_default_options = {
@@ -19,12 +25,5 @@ return {
 				"!popup",
 			}
 		}
-	},	{
-		'rrethy/vim-hexokinase',
-		build = 'make hexokinase',
-		enabled = false,
-		setup = function()
-			vim.g.Hexokinase_highlighters = { 'virtual' }
-		end,
 	}
 }

@@ -1,31 +1,19 @@
+-- █▀▄▀█ ▄▀█ █▀ █▀█ █▄░█ --
+-- █░▀░█ █▀█ ▄█ █▄█ █░▀█ --
 return {
 	{
-		'williamboman/mason.nvim',
-		config = {
-			-- Empty, but exists to ensure mason is configured
-		}
+		"williamboman/mason.nvim",
+		opts = {}
 	},
 	{
-		'williamboman/mason-lspconfig.nvim',
+		"williamboman/mason-lspconfig.nvim",
 		dependencies = {
-			'williamboman/mason.nvim'
+			"williamboman/mason.nvim"
 		},
-		config = {
+		opts = {
 			-- Replace the language servers listed here
 			-- with the ones you want to install
-			ensure_installed = {
-				'bashls',
-				'clangd',
-				'cssls',
-				'html',
-				'jsonls',
-				'lemminx',
-				'lua_ls',
-				'marksman',
-				'pylsp',
-				'vimls',
-				'yamlls',
-			}
+			ensure_installed = lsp_list,
 		}
 	}
 }
