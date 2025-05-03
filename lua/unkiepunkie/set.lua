@@ -5,7 +5,7 @@
 
 -- Set <space> as the leader key
 -- See `:help mapleader`
---  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+-- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
@@ -58,8 +58,8 @@ vim.opt.splitbelow = true
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`
--- vim.opt.list = true 
-vim.opt.listchars = { tab = '»·', trail = '·', space = '⎵', eol = '↴'}
+-- vim.opt.list = true
+vim.opt.listchars = { tab = '»·', trail = '·', space = '⎵', eol = '↴' }
 
 -- Preview substitutions live, as you type!
 vim.opt.inccommand = 'split'
@@ -84,7 +84,7 @@ vim.opt.tabstop = 4
 
 -- Enabled line wrapping. And if a line is wrapped
 -- show the wrapped line prefixed with this.
-vim.opt.wrap =   true
+vim.opt.wrap = true
 vim.opt.showbreak = ">   "
 
 -- Enable 24-bit RGB colors in the TUI.
@@ -103,7 +103,6 @@ lsp_list = {
 	"html",
 	"jsonls",
 	"lua_ls",
-	"pyslp",
+	"pylsp",
 	"yamlls",
 }
-
