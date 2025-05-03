@@ -1,6 +1,12 @@
 -- █▄▀ █▀▀ █▄█ █▀▄▀█ ▄▀█ █▀█ █▀
 -- █░█ ██▄ ░█░ █░▀░█ █▀█ █▀▀ ▄█
 
+-- TIP: Disable arrow keys in normal mode
+vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
+vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
+vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
+vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+
 -- Open netrw
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, { desc = "Open netrw" })
 
@@ -54,11 +60,34 @@ vim.keymap.set("n", "<F3>", "<cmd>set invlist<CR>")
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>',
 	{ desc = 'Exit terminal mode' })
 
--- Telescope keymaps. See telescope.lua
+--
+-- Coding keymaps
+--
+
+-- Diagnostic keymaps
+vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float,
+	{ desc = 'Show diagnostic [E]rror messages under the cursor' })
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+--vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Jump to the previous diagnostics item' })
+--vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'Jump to the next diagnostics item' })
+
+vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end,
+	{ desc = "Rename the symbol under the cursor" })
+vim.keymap.set("i", "<C-h>", vim.lsp.buf.signature_help,
+	{ desc = "Show the signature of the callable under the cursor" })
+vim.keymap.set("n", "K", vim.lsp.buf.hover,
+	{ desc = "Show information about the symbol under the cursor" })
+vim.keymap.set("n", "<leader>vca", vim.lsp.buf.code_action,
+	{ desc = "Show the code actions for the symbol under the cursor" })
+vim.keymap.set("n", "gD", vim.lsp.buf.declaration,
+	{ desc = "Goto Declaration. Press <C-o> to go back" })
+
+-- Telescope keymaps are coding keymaps. See telescope.lua
 function telescope_keymap()
 	local builtin = require("telescope.builtin")
-	local worktree = require("telescope").load_extension("git_worktree")
 
+	vim.keymap.set("n", "<leader>/", builtin.current_buffer_fuzzy_find,
+		{ desc = "[/] Fuzzily search in current buffer" })
 	vim.keymap.set("n", "<leader>pf", builtin.find_files,
 		{ desc = "[P]roject [F]iles: list files in current working directory.project" })
 	vim.keymap.set("n", "<leader>gf", builtin.git_files,
@@ -69,31 +98,25 @@ function telescope_keymap()
 			builtin.grep_string({ search = vim.fn.input("Grep > ") })
 		end,
 		{ desc = "[P]roject [S]earch: Type a search term and search that in the current working directory" })
-	vim.keymap.set(
-		"n", "<leader>ls", builtin.live_grep,
+	vim.keymap.set("n", "<leader>ls", builtin.live_grep,
 		{ desc = "[L]ive [S]earch: Seach for a string in the current working directory." })
-	vim.keymap.set(
-		"n", "gd", builtin.lsp_definitions,
-		{ desc = "[G]oto [D]efinition. Press <C-o> to go back." })
-	vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end,
-		{ desc = "Show information about the symbol under the cursor" })
-	--vim.keymap.set("n", "<leader>vws", function() vim.lsp.buf.workspace_symbol() end,
-	vim.keymap.set("n", "<leader>ws", function() builtin.lsp_workspace_symbols() end,
-		{ desc = "[W]orkspace [S]ymbols: Lists LSP document symbols in the current workspace" })
-	vim.keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end,
-		{ desc = "[V]iew [D]iagnostics: Show diagnostics" })
-	vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = 1, float = true }) end,
-		{ desc = "Jump to the next diagnostics item" })
-	vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end,
-		{ desc = "Jump to the previous diagnostics item" })
-	vim.keymap.set("n", "<leader>vca", function() vim.lsp.buf.code_action() end,
-		{ desc = "Show the code actions for the symbol under the cursor" })
-	vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end,
-		{ desc = "View the references to the symbol under the cursor" })
-	vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end,
-		{ desc = "Rename the symbol under the cursor" })
-	vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end,
-		{ desc = "Show the signature of the callable under the cursor" })
-	vim.keymap.set("n", "<leader>sh", function() builtin.help_tags() end,
-		{ desc = "[S]earch [H]elp: Search through the help by keyword" })
+	vim.keymap.set('n', '<leader>rs', builtin.resume, { desc = '[R]esume [S]earch with the last used picker' })
+	vim.keymap.set("n", "gd", builtin.lsp_definitions,
+		{ desc = "Goto definition. Press <C-o> to go back" })
+	vim.keymap.set("n", "<leader>ws", builtin.lsp_dynamic_workspace_symbols,
+		{ desc = "Workspace symbols" })
+	vim.keymap.set("n", "<leader>vd", builtin.diagnostics,
+		{ desc = "View diagnostics" })
+	vim.keymap.set("n", "<leader>vrr", builtin.lsp_references,
+		{ desc = "View references" })
+	vim.keymap.set("n", "<leader>vi", builtin.lsp_implementations,
+		{ desc = "View implementation" })
+	vim.keymap.set("n", "<leader>vt", builtin.lsp_type_definitions,
+		{ desc = "View type definition" })
+	vim.keymap.set("n", "<leader>sh", builtin.help_tags,
+		{ desc = "Search help by keyword" })
+	vim.keymap.set("n", "<leader>wk", builtin.keymaps,
+		{ desc = "Search the keymaps" })
+	vim.keymap.set("n", "<leader>td", "<cmd>TodoTelescope<CR>",
+		{ desc = "Find TODOs" })
 end
