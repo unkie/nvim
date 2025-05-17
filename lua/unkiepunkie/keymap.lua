@@ -119,4 +119,6 @@ function telescope_keymap()
 		{ desc = "Search the keymaps" })
 	vim.keymap.set("n", "<leader>td", "<cmd>TodoTelescope<CR>",
 		{ desc = "Find TODOs" })
+	vim.keymap.set("n", "<leader>vj", builtin.jumplist,
+		{ desc = "View jump list" })
 end
