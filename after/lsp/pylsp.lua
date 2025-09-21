@@ -26,6 +26,7 @@ return {
 					}
 				},
 				pycodestyle = {
+					enabled = true,
 					ignore = { "E501", "E211", "E303", "W391" },
 					maxLineLength = 100,
 				},

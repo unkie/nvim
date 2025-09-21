@@ -7,6 +7,6 @@
 require("unkiepunkie.set")
 require("unkiepunkie.keymap")
 require("unkiepunkie.autocmd")
-require("unkiepunkie.lsp")
 require("unkiepunkie.lazy")
+require("unkiepunkie.lsp")
 
