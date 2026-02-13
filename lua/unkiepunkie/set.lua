@@ -105,4 +105,5 @@ lsp_list = {
 	"lua_ls",
 	"pylsp",
 	"yamlls",
+	"bashls",
 }
