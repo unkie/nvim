@@ -23,7 +23,7 @@ return {
 					executable = "ruff",
 				},
 				pycodestyle = {
-					enabled = false,
+					ignore = {"E501", "E211", "E303"}
 				},
 				mccabe = {
 					enabled = false,
