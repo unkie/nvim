@@ -2,10 +2,9 @@
 -- ░█░ █▀▄ ██▄ ██▄ ▄█ █ ░█░ ░█░ ██▄ █▀▄ --
 return {
 	'nvim-treesitter/nvim-treesitter',
+	branch = 'main',
 	build = ':TSUpdate',
 	dependencies = {
-		'nvim-treesitter/nvim-treesitter-context',
-		'nvim-treesitter/playground',
 	},
 	opts = {
 		-- Install parsers synchronously (only applied to `ensure_installed`)
