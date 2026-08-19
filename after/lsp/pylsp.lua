@@ -21,9 +21,13 @@ return {
 					enabled = true,
 					formatEnabled = true,
 					executable = "ruff",
+					args = {
+						"--ignore=E501,E211,E303,W391",
+					}
 				},
 				pycodestyle = {
-					ignore = {"E501", "E211", "E303"}
+					ignore = { "E501", "E211", "E303", "W391" },
+					maxLineLength = 100,
 				},
 				mccabe = {
 					enabled = false,
