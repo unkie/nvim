@@ -35,8 +35,10 @@ require("lazy").setup({
 	-- Configure any other settings here. See the documentation for more details.
 	-- colorscheme that will be used when installing plugins.
 	install = { colorscheme = { "habamax" } },
-	-- check for plugin updates once per day.
-	checker = { enabled = true },
-	checkInterval = 86400,
+	-- automatically check for plugin updates
+	checker = {
+		enabled = true,
+		frequency = 60 * 60 * 24 * 7, -- once per week
+	},
 })
 
