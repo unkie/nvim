@@ -27,7 +27,10 @@ return {
 				},
 				pycodestyle = {
 					enabled = true,
-					ignore = { "E501", "E211", "E303", "W391" },
+					ignore = {
+						"E501", "E211", "E303", "E128",
+						"W391", "W503",
+					},
 					maxLineLength = 100,
 				},
 				mccabe = {
