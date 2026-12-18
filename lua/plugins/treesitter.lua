@@ -3,7 +3,6 @@
 return {
 	'nvim-treesitter/nvim-treesitter',
 	branch = 'main',
-	version = '*',
 	build = ':TSUpdate',
 	dependencies = {
 	},
